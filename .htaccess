@@ -1,0 +1,11 @@
+RewriteEngine On
+
+# Cegah akses langsung ke folder (Directory Listing)
+Options -Indexes
+
+# Jangan arahkan ulang jika yang diakses adalah folder/file statis asli (CSS, JS, Image)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+
+# Arahkan semua request ke index.php dengan parameter page
+RewriteRule ^(.*)$ index.php?page=$1 [L,QSA]
